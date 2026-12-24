@@ -1,0 +1,199 @@
+@charset "UTF-8";
+/* アーカイブ全体ページ（html/archive_all.html）専用 */
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+.aa-main { background: #fff; }
+.aa-main header h1 a { display: block; }
+
+/* ---- ごあいさつ ---- */
+.aa-intro { padding: 26px 24px 18px; text-align: center; position: relative; z-index: 10; }
+.aa-tag { display: inline-block; font-size: 12px; letter-spacing: .12em; color: #fff; background: #0D8B80; padding: 3px 14px; border-radius: 99px; font-weight: 700; }
+.aa-lead { margin: 12px 0 10px; font-family: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 26px; line-height: 1.5; font-weight: 900; color: #1a1a1a; }
+.aa-lead rt { font-size: 10px; letter-spacing: .1em; }
+.aa-intro p { line-break: strict; word-break: auto-phrase; font-size: 14px; line-height: 1.9; color: #333; }
+.aa-fiction { margin-top: 8px; font-size: 12px !important; color: #666 !important; line-height: 1.7; }
+
+/* ---- タブ ---- */
+.aa-tabs { display: flex; position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 2px solid #0D8B80; }
+.aa-tabs button { flex: 1; padding: 13px 0 11px; font: inherit; font-size: 15px; font-weight: 700; color: #0D8B80; background: #fff; border: 0; border-bottom: 4px solid transparent; cursor: pointer; letter-spacing: .15em; }
+.aa-tabs button.is-active { color: #fff; background: #0D8B80; }
+.aa-tabs button:focus-visible { outline: 3px solid #f5b800; outline-offset: -3px; }
+
+.aa-panel { padding: 18px 20px 4px; position: relative; z-index: 10; }
+.aa-note { font-size: 13px; line-height: 1.8; color: #444; margin-bottom: 14px; }
+
+/* ---- 絞り込み ---- */
+.aa-search input { width: 100%; padding: 11px 14px; font: inherit; font-size: 15px; border: 2px solid #0D8B80; border-radius: 50px; background: #fff; }
+.aa-search input:focus { outline: 3px solid #f5b80066; }
+.aa-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.aa-chips button { padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 700; color: #0D8B80; background: #fff; border: 1.5px solid #0D8B80; border-radius: 99px; cursor: pointer; }
+.aa-chips button[aria-pressed="true"] { color: #fff; background: #0D8B80; }
+#areaChips button { font-size: 12px; padding: 5px 10px; border-color: #9bcfc9; }
+#areaChips button[aria-pressed="true"] { border-color: #0D8B80; }
+.aa-count { margin: 14px 0 8px; font-size: 13px; font-weight: 700; color: #444; }
+
+/* ---- 作品グリッド ---- */
+.aa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; align-items: start; margin-bottom: 22px; }
+.aa-card { position: relative; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; align-self: start; width: 100%; }
+.aa-card .aa-thumb { position: relative; aspect-ratio: 1/1; border-radius: 3px; background: #fff; box-shadow: 2px 2px 4px rgba(0,0,0,.2); overflow: hidden; display: block; flex: none; }
+.aa-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.aa-card .aa-no { position: absolute; top: 4px; left: 6px; font-size: 12px; font-weight: 700; color: #111; text-shadow: 0 0 2px #fff, 0 0 4px #fff; z-index: 2; }
+/* 作品名・所在地は、改行されても揃うよう それぞれ2行分の高さを常に確保（上揃え） */
+.aa-card .aa-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 6px; font-size: 12px; font-weight: 700; line-height: 1.4; min-height: 2.8em; color: #1a1a1a; }
+.aa-card .aa-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; font-size: 10.5px; line-height: 1.4; min-height: 2.8em; color: #666; }
+.aa-card:focus-visible .aa-thumb, .aa-card:hover .aa-thumb { outline: 3px solid #0D8B80; }
+.aa-empty { grid-column: 1 / -1; text-align: center; padding: 30px 0; color: #666; font-size: 14px; }
+
+/* ---- 物語 ---- */
+.aa-era { margin: 18px 0 8px; font-family: "Zen Old Mincho", serif; font-size: 18px; font-weight: 900; color: #0D8B80; display: flex; align-items: center; gap: 8px; }
+.aa-era::after { content: ""; flex: 1; height: 2px; background: #0D8B80; opacity: .35; }
+.aa-detail { border: 2px solid #0D8B80; border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: #fff; }
+.aa-detail > summary { list-style: none; cursor: pointer; padding: 13px 16px; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.aa-detail > summary::-webkit-details-marker { display: none; }
+.aa-detail > summary::after { content: "＋"; color: #0D8B80; font-size: 18px; }
+.aa-detail[open] > summary::after { content: "－"; }
+.aa-detail[open] > summary { background: #f0fdfa; }
+.aa-detail .aa-cnt { font-size: 12px; color: #666; font-weight: 400; margin-left: auto; }
+.aa-story-item { padding: 16px; border-top: 1px dashed #9bcfc9; }
+.aa-story-item h4 { display: flex; align-items: center; gap: 10px; font-size: 15px; margin-bottom: 8px; }
+.aa-story-item h4 img { width: 54px; height: 54px; object-fit: cover; border-radius: 3px; box-shadow: 1px 1px 3px rgba(0,0,0,.25); flex: none; }
+.aa-story-item .aa-by { display: block; font-size: 11.5px; font-weight: 400; color: #666; }
+.aa-story-item .aa-file { font-size: 11px; letter-spacing: .1em; color: #0D8B80; font-weight: 700; }
+.aa-story-item p.aa-body { font-size: 14px; line-height: 1.95; color: #222; }
+
+/* ---- マップ ---- */
+.aa-allmap { margin-bottom: 18px; text-align: center; }
+.aa-zoombtn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.aa-zoombtn img { width: 100%; height: auto; }
+.aa-caption { font-size: 11px; color: #666; margin-top: 6px; }
+.aa-map-card { border: 2px solid #0D8B80; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.aa-map-card h4 { font-size: 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+.aa-map-card h4 small { font-size: 11px; font-weight: 700; color: #fff; background: #0D8B80; padding: 2px 9px; border-radius: 99px; }
+.aa-map-card img { width: 100%; height: auto; margin: 10px 0; border-radius: 6px; background: #f6f6f2; cursor: zoom-in; }
+.aa-map-card ul { font-size: 13px; line-height: 1.9; color: #333; }
+.aa-map-card .btn-outline { margin-top: 10px; }
+
+/* ---- 戻る・フッター（トップページ css/style.css のフッターと同じ） ---- */
+.aa-back { padding-top: 6px; }
+
+/* =========================================================
+   フッター
+========================================================= */
+footer {
+    padding: 40px 20px 40px;
+    text-align: center;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 1. タイトル「八王子市彫刻巡りスタンプラリー SNS」 */
+footer>p:first-child {
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    letter-spacing: 0.5px;
+    margin-bottom: 22px;
+}
+
+/* 2. SNSアイコン (左: X / 右: Instagram) */
+.sns-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 42px;
+    flex-direction: row-reverse;
+    /* HTMLの記述順を反転しXを左配置 */
+}
+
+.sns-icon p {
+    margin: 0;
+    padding: 0;
+}
+
+.sns-icon img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+/* 3. 連携ロゴ3種（縦並び・中央配置・十分な余白） */
+.footericon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    /* 各ロゴ同士の上下間隔 */
+    width: 100%;
+    margin-bottom: 45px;
+}
+
+.footericon a {
+    width: 240px;
+    /* カンプに合わせたロゴサイズ */
+    max-width: 80%;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+}
+
+.sns-icon a:hover img {
+    opacity: 0.7;
+}
+
+.footericon a:hover img {
+    opacity: 0.7;
+}
+
+/* 4. 黒い区切り線 ＆ コピーライト */
+.copyright {
+    color: #000;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding-top: 35px;
+    border-top: 1.5px solid #000;
+    /* くっきりとした黒の直線 */
+    width: 90%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* ---- 作品ダイアログ ---- */
+.aa-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 100; }
+.aa-dialog { position: fixed; z-index: 101; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(94vw, 380px); max-height: 92dvh; overflow-y: auto; background: #fffdf7; border: 2px solid #0D8B80; border-radius: 16px; padding: 18px 18px 20px; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.aa-close { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #0D8B80; color: #fff; font-size: 15px; cursor: pointer; z-index: 3; }
+.aa-d-head { padding-right: 34px; }
+.aa-d-no { font-size: 13px; font-weight: 700; color: #0D8B80; letter-spacing: .1em; }
+.aa-d-head h3 { font-family: "Zen Old Mincho", serif; font-size: 22px; line-height: 1.4; margin-top: 2px; }
+.aa-d-img { margin: 12px 0; background: #fff; border-radius: 8px; text-align: center; padding: 8px; box-shadow: inset 0 0 0 1px #e5e0d0; }
+.aa-d-img img { display: inline-block; max-height: 240px; width: auto; max-width: 100%; }
+.aa-d-info div { display: flex; gap: 12px; font-size: 14px; padding: 5px 0; border-bottom: 1px solid #e8e3d3; }
+.aa-d-info dt { width: 3.2em; color: #0D8B80; font-weight: 700; flex: none; }
+.aa-d-story { margin-top: 12px; }
+.aa-d-file { font-size: 11px; letter-spacing: .1em; font-weight: 700; color: #0D8B80; }
+.aa-d-story p { font-size: 14px; line-height: 1.95; }
+.aa-d-audio { margin-top: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.aa-d-audio audio { width: 100%; height: 36px; }
+.aa-audio-credit { font-size: 12px; color: #666; }
+.aa-d-nav { display: flex; gap: 8px; margin-top: 14px; }
+.aa-d-nav button { flex: 1; padding: 9px 0; font: inherit; font-size: 13px; font-weight: 700; color: #0D8B80; background: #fff; border: 1.5px solid #0D8B80; border-radius: 99px; cursor: pointer; }
+.aa-d-link { display: block; margin-top: 12px; text-align: center; font-size: 13px; font-weight: 700; color: #0D8B80; text-decoration: underline; }
+.aa-d-link span { margin-left: 3px; }
+
+.aa-mapmodal { position: fixed; inset: 0; z-index: 110; background: #0c0c0c; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 60px 12px 28px; -webkit-overflow-scrolling: touch; }
+.aa-mapmodal img { display: block; flex: none; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 100px); object-fit: contain; border-radius: 6px; cursor: zoom-in; }
+/* タップで2.5倍に拡大。左上から指でスクロールして見られる */
+.aa-mapmodal.is-zoomed { align-items: flex-start; justify-content: flex-start; }
+.aa-mapmodal.is-zoomed img { width: 250%; max-width: none; max-height: none; cursor: zoom-out; }
+.aa-maphint { position: fixed; left: 0; right: 0; bottom: 10px; z-index: 111; text-align: center; font-size: 12px; color: #fff; text-shadow: 0 1px 3px #000; pointer-events: none; }
+@media (min-width: 700px) { .aa-mapmodal.is-zoomed img { width: 200%; } }
+
+/* ---- 開催中の案内（まだ公開前に開かれた場合） ---- */
+.aa-locked { padding: 60px 28px; text-align: center; line-height: 2; font-size: 15px; position: relative; z-index: 10; }
+.aa-locked strong { display: block; font-size: 20px; margin-bottom: 8px; color: #0D8B80; }
+.aa-mapmodal .aa-close { position: fixed; top: 12px; right: 12px; width: 40px; height: 40px; z-index: 112; }

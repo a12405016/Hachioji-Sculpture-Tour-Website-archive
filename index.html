@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GWF5V2S3PY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-J2H6LQZVP2');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="八王子市彫刻巡りスタンプラリーの公式サイトです。">
+    <meta name="keywords" content="八王子市, 彫刻巡り, スタンプラリー, 公式サイト">
+    <meta property="og:title" content="八王子市彫刻巡りスタンプラリー公式サイト">
+    <meta property="og:description" content="八王子市彫刻巡りスタンプラリーの公式サイトです。">
+    <meta property="og:image" content="images/herofavicon.png">
+    <title>八王子市彫刻巡りスタンプラリー公式サイト</title>
+    <meta name="robots" content="noindex"><!-- /*Google検索に表示させない公開時は消します。*/ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tsukimi+Rounded:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/herofavicon.png">
+    <script src="js/config.js"></script>
+    <script src="js/ended.js"></script>
+</head>
+
+<body>
+    <div id="loading-screen">
+        <div class="loading-inner">
+            <img src="images/herofavicon.png" width="64" height="auto" alt="" class="loading-icon">
+            <p class="loading-title">八王子彫刻巡りスタンプラリー</p>
+            <div class="loading-bar-wrap">
+                <div class="loading-bar" id="loadingBar"></div>
+            </div>
+            <p class="loading-percent" id="loadingPercent">0<span>%</span></p>
+            <!-- タップ案内のテキストを追加 -->
+            <p class="loading-skip-note"></p>
+        </div>
+    </div>
+    <script>
+        (function () {
+            if (sessionStorage.getItem('sculptureLoadingShown') === 'true') {
+                document.getElementById('loading-screen').style.display = 'none';
+            }
+        })();
+    </script>
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <nav class="nav-menu" id="navMenu">
+        <ul>
+            <li><a href="#header0">TOP</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#story">STORY</a></li>
+            <li><a href="#stamp">STAMP</a></li>
+            <li><a href="#map">MAP</a></li>
+            <li><a href="#archive">ARCHIVE</a></li>
+            <li><a href="#notice">NOTICE</a></li>
+        </ul>
+    </nav>
+    <main>
+        <header id="header0">
+            <h1><img src="images/headericon.png" alt="八王子市彫刻巡りスタンプラリー"></h1>
+        </header>
+
+        <section id="header">
+            <p><img src="images/heroimage.png" alt="八王子市彫刻巡りスタンプラリー"></p>
+            <div class="herocontent">
+                <p><img src="images/heroimage2.png" width="249px" height="auto" alt="八王子市彫刻巡りスタンプラリー"></p>
+                <div class="herotext">
+                    <p>
+                        <img src="images/herofavicon.png" width="72px" height="auto" alt="八王子市彫刻巡りスタンプラリーアイコン">
+                    </p>
+                    <p><span>9</span>月<span>28</span>日〜<br><span>12</span>月<span>28</span>日</p>
+                </div>
+            </div>
+            <div class="scroll-down-wrapper">
+                <div class="scroll-arrow arrow-1">
+                    <img src="images/scroll-down-icon.png" alt="下矢印">
+                </div>
+                <div class="scroll-arrow arrow-2">
+                    <img src="images/scroll-down-icon.png" alt="下矢印">
+                </div>
+                <div class="scroll-arrow arrow-3">
+                    <img src="images/scroll-down-icon.png" alt="下矢印">
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>ABOUT</h2>
+            <div class="about-lead">
+                <p>八王子市彫刻巡り</p>
+                <p>スタンプラリーとは...</p>
+            </div>
+
+            <!-- アイコン画像 -->
+            <div class="about-content">
+                <img src="images/aboutimages.png" width="190px" height="auto" alt="八王子市彫刻巡りスタンプラリーアイコン">
+            </div>
+
+            <div class="about-description">
+                <p>八王子の街に点在する「彫刻」</p>
+                <p>そこに秘められた「架空の物語」</p>
+                <p>を巡る体験型デジタルスタンプラリー</p>
+            </div>
+
+            <div class="about-partner">
+                <p class="partner-title">YAMAHA × TOKYO ZOKEI UNIVERSITY</p>
+                <hr class="partner-divider">
+                <p class="partner-text">位置情報アプリ「Mobilit.E.S」を活用した<br>産学連携プロジェクト</p>
+            </div>
+
+            <a href="html/selectarea.html" rel="noopener noreferrer" class="about-btn-link">
+                <button class="about-btn">スタンプラリーをはじめる</button>
+            </a>
+        </section>
+
+        <div class="section-margin">
+            <p><img src="images/section_margin.png" alt="セクション間の壁"></p>
+        </div>
+
+        <section id="story">
+            <h2>STORY</h2>
+            <div class="story-content">
+                <!-- 見出しエリア（異界・捌王子） -->
+                <div class="story-heading">
+                    <p class="story-sub">異界</p>
+                    <h3 class="story-main">
+                        <ruby>捌王子<rt>はちおうじ</rt></ruby>
+                    </h3>
+                </div>
+                <!-- 本文エリア -->
+                <div class="story-text">
+                    <p>　捌王子とは、我々の世界とは全く異なった</p>
+                    <p>歴史をたどった別の八王子です。しかしどういうわけか</p>
+                    <p>八王子と捌王子には同じ彫刻があるようです。</p>
+                    <p>我々は八王子の彫刻を通して捌王子の世界の歴史を</p>
+                    <p>体験していくこととなります。</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-margin">
+            <p><img src="images/section_margin.png" alt="セクション間の壁"></p>
+        </div>
+
+        <section id="stamp">
+            <h2>STAMPLARRY</h2>
+            <div>
+                <p>YAMAHA</p>
+                <p>Mobilit.E.S</p>
+                <p>モビリテス</p>
+            </div>
+            <div>
+                <ul>
+                    <li>
+                        <img src="images/mobilites_about_image.png" alt="スタンプ1">
+                        <p>出典：<a href="https://www.yamaha-motor.co.jp/mobilites/" target="_blank"
+                                rel="noopener noreferrer">https://www.yamaha-motor.co.jp/mobilites/</a></p>
+                    </li>
+                    <li>
+                        <p>物語と、歩き出す。そこにある魅力を感動に。</p>
+                        <p>日本各地には、まだ、
+                            届いていない魅力があります。歴史、文化、自然の豊かさ。その場所にしかない物語を、
+                            もっと多くの人に届けたい。
+                            モビリテスは物語の案内人となり地域の価値を、体験に変えます。
+                            さあ、物語と、歩きだそう。</p>
+                        <p>引用：<a href="https://www.yamaha-motor.co.jp/mobilites/" target="_blank"
+                                rel="noopener noreferrer">https://www.yamaha-motor.co.jp/mobilites/</a></p>
+                    </li>
+                </ul>
+            </div>
+            <a href="https://www.yamaha-motor.co.jp/mobilites/" target="_blank" rel="noopener noreferrer"
+                class="stamp-btn">
+                モビリテス公式サイトへ
+            </a>
+        </section>
+
+        <section id="map">
+            <!-- ヘッダー（タイトル ＆ 緑ラベル） -->
+            <div class="map-header">
+                <h2>MAP</h2>
+                <div class="maptitle">
+                    <p><span>捌王子</span>の<span>世界</span>をのぞいてみよう</p>
+                </div>
+            </div>
+
+            <!-- マップ画像 -->
+            <div class="map-image-wrap">
+                <img src="images/areamap.png" data-large="images/areamap-highres.png" width="386px" height="auto"
+                    alt="スタンプラリーマップ" class="map-zoom-img">
+            </div>
+
+            <div class="map-area-info">
+                <p>参照：彫刻のまちづくり まちは大きな美術館-八王子彫刻フォトマップ-</p>
+            </div>
+
+            <!-- ボタン -->
+            <div class="map-btn-wrap">
+                <a href="html/selectarea.html" rel="noopener noreferrer" class="map-btn">
+                    スタンプラリーをはじめる
+                </a>
+            </div>
+        </section>
+
+        <section id="archive">
+            <h2>ARCHIVE</h2>
+            <p class="archive-lead">
+                異界「捌王子」の記憶。<br>
+                巡ったエリアの物語と彫刻アーカイブが閲覧可能です。
+            </p>
+
+            <!-- アーカイブグリッド -->
+            <div class="archive-grid">
+                <!--エリア -->
+                <div class="archive-card disabled" id="card-hachioji">
+                    <span class="sub-title">創世編</span>
+                    <span class="main-title">八王子駅エリア</span>
+                </div>
+                <div class="archive-card disabled" id="card-katakura">
+                    <span class="sub-title">古代編</span>
+                    <span class="main-title">片倉エリア</span>
+                </div>
+                <div class="archive-card disabled" id="card-nishihachioji">
+                    <span class="sub-title">古代編</span>
+                    <span class="main-title">西八王子エリア</span>
+                </div>
+                <div class="archive-card disabled" id="card-hachiojisiyakusyo">
+                    <span class="sub-title">中世・近世編</span>
+                    <span class="main-title">八王子市役所エリア</span>
+                </div>
+                <div class="archive-card disabled" id="card-kitahachioji">
+                    <span class="sub-title">中世・近世編</span>
+                    <span class="main-title">北八王子エリア</span>
+                </div>
+                <div class="archive-card disabled" id="card-kitano">
+                    <span class="sub-title">近代編</span>
+                    <span class="main-title">北野エリア</span>
+                </div>
+                <div class="archive-card disabled" id="card-takao">
+                    <span class="sub-title">近代編</span>
+                    <span class="main-title">高尾エリア</span>
+                </div>
+                <div class="archive-card disabled" id="card-tamacenter">
+                    <span class="sub-title">近代編</span>
+                    <span class="main-title">多摩センターエリア</span>
+                </div>
+                <div class="archive-card disabled" id="card-minamiosawa">
+                    <span class="sub-title">近代編</span>
+                    <span class="main-title">南大沢エリア</span>
+                </div>
+                <div class="archive-card disabled" id="card-others">
+                    <span class="sub-title">エピローグ</span>
+                    <span class="main-title">その他エリア</span>
+                </div>
+            </div>
+
+            <p class="archive-note">※各エリアでどれか1つの彫刻をめぐると解放されます。</p>
+        </section>
+
+        <section id="notice">
+            <h3>注意事項</h3>
+            <ul>
+                <li>※スタンプラリーの物語はフィクションです。</li>
+                <li>※本スタンプラリーはスマートフォン（アプリ・位置情報機能）が必要です。通信料はお客様負担となります。</li>
+                <li>※歩きスマホは危険です。交通ルールやマナーを守り、必ず立ち止まってご利用ください。</li>
+                <li>※スタンプラリー対象彫刻の設置場所や施設の営業時間は、予告なく変更・休業となる場合があります。</li>
+                <li>※写真撮影や敷地内への立入は、各施設のルールに従ってください。</li>
+                <li>※本スタンプラリーには景品はございません。作品鑑賞をお楽しみください。</li>
+                <li>※本スタンプラリー参加中に発生した事故・盗難・トラブル等について、主催者は一切の責任を負いかねます。</li>
+                <li>※キャッシュや閲覧履歴を削除すると、獲得したスタンプデータが消去される場合があります。</li>
+            </ul>
+        </section>
+
+        <section id="survey">
+            <p class="survey-lead">＼1〜2分で終わります！／</p>
+            <div class="survey-btn-wrap">
+                <a href="https://forms.gle/QPABRrupiCg4Sjsz8" target="_blank" rel="noopener noreferrer"
+                    class="survey-btn">
+                    アンケートに回答する <span>＞</span>
+                </a>
+            </div>
+            <p class="survey-desc">
+                より良いスタンプラリーにするために<br>
+                みなさんのご意見をぜひお聞かせください！
+            </p>
+        </section>
+
+
+        <footer>
+            <p>八王子市彫刻巡りスタンプラリーSNS</p>
+            <div class="sns-icon">
+                <p><a href="https://www.instagram.com/hatchiojisculpturestamprally/?hl=ja" target="_blank"
+                        rel="noopener noreferrer"><img src="images/footer_insta_icon.png" alt="Instagram"></a>
+                </p>
+                <p><a href="https://x.com/hatchiojiscults" target="_blank" rel="noopener noreferrer"><img
+                            src="images/footer_x_icon.png" alt="X"></a></p>
+            </div>
+            <div class="footericon">
+                <a href="https://www.zokei.ac.jp/" target="_blank" rel="noopener noreferrer"><img
+                        src="images/footericon-tzu.png" width="219px" height="auto" alt="東京造形大学"></a>
+                <!-- <a href="https://www.yamaha-motor.co.jp/mobilites/" target="_blank" rel="noopener noreferrer"><img
+                    src="images/footericon-mobilites.png" width="219px" height="auto" alt="YAMAHAモビリテス"></a> -->
+                <a href="https://gakuen-hachioji.jp/project/kikakuhojo/" target="_blank" rel="noopener noreferrer"><img
+                        src="images/footericon-conso.png" width="219px" height="auto" alt="大学コンソーシアム八王子"></a>
+            </div>
+            <p class="copyright">&copy; 2026 八王子市彫刻巡りスタンプラリー</p>
+        </footer>
+
+    </main>
+
+    <!-- PC用背景装飾エリア（706px以下で非表示） -->
+    <div class="bg-decorations">
+        <!-- 背景画像ブロック -->
+        <img src="images/body_backimage01.png" alt="" class="decor-img station-bg">
+        <img src="images/body_backimage02.png" alt="" class="decor-img map-bg">
+        <img src="images/body_backimage03.png" alt="" class="decor-img stamp-bg">
+        <img src="images/body_backimage04.png" alt="" class="decor-img about-bg">
+
+        <!-- ②中間：上部のグラデーションをここに追加 -->
+        <img src="images/header_gradation.png" alt="" class="decor-img header-grad">
+
+        <!-- 彫刻作品群（黒背景のものはCSSで透過させます） -->
+        <img src="images/sculpture_works01.png" alt="" class="decor-img sc-1">
+        <img src="images/sculpture_works02.png" alt="" class="decor-img sc-2">
+        <img src="images/sculpture_works03.png" alt="" class="decor-img sc-3">
+        <img src="images/sculpture_works04.png" alt="" class="decor-img sc-4">
+        <img src="images/sculpture_works05.png" alt="" class="decor-img sc-5">
+        <img src="images/sculpture_works06.png" alt="" class="decor-img sc-6">
+        <img src="images/sculpture_works07.png" alt="" class="decor-img sc-7">
+        <img src="images/sculpture_works08.png" alt="" class="decor-img sc-8">
+    </div>
+    <!-- トースト通知用要素 -->
+    <div id="toast" class="toast">未解放エリアです！</div>
+    <div id="image-modal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modal-img" alt="マップ拡大画像">
+    </div>
+</body>
+
+<script src="js/script.js"></script>
+
+</html>

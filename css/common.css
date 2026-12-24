@@ -1,0 +1,648 @@
+@charset "UTF-8";
+
+:root {
+    --content-width: 402px;
+    --ink: #1a1a1a;
+    --white: #fff;
+    --mobileites: #0D8B80;
+    --primary: #0D8B80;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+li {
+    list-style-type: none;
+}
+
+body {
+    min-width: 320px;
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background:
+        url("../images/footer_gradation.png") center bottom / 100% auto no-repeat,
+        #e9e7e0 url("../images/body_backgraudimage.png") center top / 100% auto;
+    vertical-align: bottom;
+    position: relative;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+main {
+    position: relative;
+    flex-direction: column;
+    width: min(100%, var(--content-width));
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    z-index: 10;
+    background-color: #fff;
+    padding-bottom: 50px;
+    /* ボタンの下（画面の一番下）に白い余白を確保 */
+    box-sizing: border-box;
+}
+
+/*=========================================================
+#header
+=========================================================*/
+header {
+    position: relative;
+    z-index: 3;
+    height: 62px;
+    background: url("../images/headerimage.png") center / cover no-repeat;
+}
+
+header h1 {
+    width: 100%;
+}
+
+#header0 img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* =========================================
+   エリア名バナー（斜めストライプ）
+========================================= */
+.area-banner {
+    background: repeating-linear-gradient(-60deg, #0b7a70, #0b7a70 6px, #119286 12px, #119286 24px);
+    color: #ffffff;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    padding: 16px 0;
+    font-family: serif;
+    position: relative;
+    z-index: 10;
+}
+
+/* =========================================
+   メインコンテンツ・コレクション情報
+========================================= */
+article {
+    padding: 20px 23px;
+    position: relative;
+    z-index: 10;
+}
+
+.collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 8px;
+}
+
+.collection-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.collection-count {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background-color: #bcbcbc;
+    margin-bottom: 24px;
+    border-radius: 4px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+/* =========================================
+   スタンプグリッド
+========================================= */
+.stamp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.stamp-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 3px;
+    /* ドロップシャドウだけを残します */
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stamp-item.unlocked {
+    background-color: #fff;
+    /* 解放時の背景白は維持 */
+}
+
+.stamp-no {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 2;
+    color: #111;
+    /* 鍵画像と同化しないように文字に白フチ（シャドウ）をつけています */
+    text-shadow: 0 0 2px #fff, 0 0 4px #fff;
+}
+
+.unlocked-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- プログレスバー 100% 達成時エフェクト --- */
+.progress-bar-container.completed {
+    border-color: #ffd700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+.progress-bar-fill.completed {
+    background: linear-gradient(90deg, #0D8B80, #52c2b6, #ffd700, #0D8B80);
+    background-size: 200% 100%;
+    animation: shine 2s linear infinite;
+}
+
+@keyframes shine {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* =========================================
+   トースト通知
+========================================= */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.3s ease;
+    z-index: 1000;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================
+   ポップアップ（全体と背景）
+========================================= */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+}
+
+.popup-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.popup-content {
+    position: fixed;
+    bottom: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, var(--content-width));
+    /* 見切れ防止・スクロール設定 */
+    max-height: 85vh;
+    /* 高さを画面の85%までに制限（必須） */
+    max-height: 85dvh;
+    /* スマホのUIを考慮した高さ指定 */
+    overflow-y: auto;
+    /* 画面に収まらない場合は内部をスクロールさせる */
+    background: #e9e7e0 url("../images/map_backimage.png") center top / cover;
+    border-radius: 20px 20px 0 0;
+    padding: 30px 24px;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+    transition: bottom 0.3s cubic-bezier(0.1, 0.8, 0.2, 1);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ポップアップ表示時 */
+.popup-content.show {
+    transform: translate(-50%, 0);
+    /* 下からスライドして表示 */
+}
+
+.popup-content.show {
+    bottom: 0;
+}
+
+.popup-close-x {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #555;
+    cursor: pointer;
+}
+
+/* ▼ スマホ用（画面下にくっつく「ボトムシート」型の表示） */
+@media (max-width: 480px) {
+    .popup-content {
+        top: auto;
+        /* topの指定を解除 */
+        bottom: 0;
+        /* 画面の真下に固定 */
+        left: 0;
+        width: 100%;
+        /* 横幅を画面いっぱいに */
+        border-radius: 20px 20px 0 0;
+        /* 上の角だけ丸くする */
+
+        /* 表示アニメーション（下からスライド） */
+        transform: translateY(100%);
+        transition: transform 0.3s ease-out;
+    }
+
+    .popup-content.show {
+        transform: translateY(0);
+        /* クラスが付いたら元の位置(0)へ */
+    }
+}
+
+
+/* =========================================
+   ポップアップ（コンテンツ詳細）
+========================================= */
+/* --- ポップアップ内の各項目区切り線（エリア・作者の下） --- */
+.popup-info .info-group {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #79685b;
+    /* 1pxの区切り線（落ち着いたダークブラウン系） */
+}
+
+/* 最後の「架空のストーリー」グループ自体は下線を消して余白を調整 */
+.popup-info .info-group.no-border {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.popup-header {
+    margin-bottom: 20px;
+}
+
+.popup-no {
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+.popup-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 4px;
+    color: #111;
+}
+
+.popup-img-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.popup-img {
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+    background: transparent;
+    border: 6px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+}
+
+.info-group {
+    padding: 12px 0;
+    border-bottom: 1px solid #c4c4c4;
+}
+
+.info-group.no-border {
+    border-bottom: none;
+}
+
+.info-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+}
+
+.info-val {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 4px;
+    color: #111;
+}
+
+/* --- 架空のストーリーのボックス --- */
+.story-box {
+    margin-top: 8px;
+    padding: 14px 16px;
+    background-color: #ffffff;
+    border: 1px solid #79685b;
+    /* 1pxの枠線 */
+    border-radius: 10px;
+    /* 角丸 */
+    box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.25);
+    /* 指定のインナーシャドー (2, 2, 4) */
+    box-sizing: border-box;
+}
+
+/* ストーリー内の文章スタイル微調整 */
+.story-box p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+/* =========================================
+   ボタンエリア
+========================================= */
+.popup-buttons {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* --- ボタンエリア共通設定 --- */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    /* ボタン同士の間隔 */
+    padding: 20px 24px;
+    /* 内側の余白をポップアップと統一 */
+    margin: 24px 0 0 0;
+    box-sizing: border-box;
+}
+
+/* ポップアップ内のボタンエリアも同じパディング・ギャップを適用 */
+.button-group.popup-buttons {
+    margin-top: 16px;
+    padding: 0;
+    /* ポップアップ容器自体にパディングがあるため0に調整 */
+}
+
+.btn-outline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 16px;
+    /* ポップアップと共通のパディング */
+    border: 2px solid #0D8B80;
+    border-radius: 50px;
+    background-color: #ffffff;
+    color: #0D8B80;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-outline:hover {
+    background-color: #f0fdfa;
+}
+
+.btn-outline:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.15);
+}
+
+.btn-main-text {
+    font-size: 15px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-sub-text {
+    font-size: 10px;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+
+/*=========================================================
+#背景装飾
+=========================================================*/
+.bg-decorations {
+    position: fixed;
+    width: 100%;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: .3;
+}
+
+.decor-img {
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.header-grad {
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+/* 彫刻名と音声ボタンを横並びにする */
+.popup-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.popup-title-row .popup-title {
+    margin: 0;
+}
+
+/* 音声ガイドボタン */
+.audio-play-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 20px;
+    background: #0D8B80;
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.audio-play-button:hover {
+    background: #0b7a70;
+}
+
+.audio-play-button:active {
+    transform: scale(0.97);
+}
+.popup-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.popup-title {
+    margin: 0;
+}
+
+.audio-play-button {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #333;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.audio-play-button.is-play {
+    text-indent: 2px;
+}
+
+.audio-play-button.is-pause {
+    text-indent: 0;
+    letter-spacing: -2px;
+}
+
+.audio-credit {
+    display: inline-flex;
+    font-size: 13px;
+    line-height: 1;
+    margin: 0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* タイトル、再生ボタン、クレジットを常に同じ行に配置 */
+.popup-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+.popup-header .popup-title,
+.popup-header h2,
+.popup-header h3 {
+    min-width: 0;
+    margin: 0;
+}
+.popup-header > .popup-title-row {
+    width: auto !important;
+    flex: 0 1 auto !important;
+}
+.popup-header > .audio-credit {
+    flex: 0 0 auto !important;
+}
+.popup-title-row.audio-long-title {
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+}
+.popup-title-row.audio-long-title .popup-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.88em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+/* 音声ボタン：ホバーしても色を変えない */
+.audio-play-button:hover {
+    background: #333 !important;
+    color: #fff !important;
+    opacity: 1 !important;
+}
+.popup-title-row {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.audio-control-group {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    gap: 4px !important;
+    margin: 0 !important;
+}
+
+.audio-credit {
+    display: inline-block !important;
+    position: static !important;
+    width: auto !important;
+    align-self: center !important;
+    vertical-align: middle !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    text-align: left !important;
+}

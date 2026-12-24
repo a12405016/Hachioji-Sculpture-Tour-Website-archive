@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GWF5V2S3PY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-GWF5V2S3PY');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アーカイブ｜八王子市彫刻巡りスタンプラリー</title>
+    <meta name="description" content="八王子市彫刻巡りスタンプラリーのアーカイブ。異界「捌王子」の物語と、八王子の街に点在する82点の彫刻を、全エリアまとめてご覧いただけます。">
+    <meta property="og:title" content="アーカイブ｜八王子市彫刻巡りスタンプラリー">
+    <meta property="og:description" content="異界「捌王子」の物語と、八王子の街に点在する82点の彫刻のアーカイブ。">
+    <meta property="og:image" content="../images/herofavicon.png">
+    <link rel="icon" href="../images/herofavicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/archive-all.css">
+</head>
+
+<body class="aa">
+    <main class="aa-main">
+        <header id="header0">
+            <h1><a href="../index.html"><img src="../images/headericon.png" alt="八王子市彫刻巡りスタンプラリー"></a></h1>
+        </header>
+        <div class="area-banner">ARCHIVE</div>
+
+        <section class="aa-intro">
+            <p class="aa-tag">2026.9.28 – 12.28 開催</p>
+            <h2 class="aa-lead">異界「<ruby>捌王子<rt>はちおうじ</rt></ruby>」の記憶</h2>
+            <p>八王子の街に点在する彫刻と、そこに秘められた「架空の物語」。<br>
+                スタンプラリーは終了しましたが、全エリア・全<span id="totalCount">82</span>作品を、どなたでもご覧いただけます。</p>
+            <p class="aa-fiction">※物語はフィクションです。実在の人物・団体・出来事とは関係ありません。</p>
+        </section>
+
+        <nav class="aa-tabs" role="tablist" aria-label="表示の切り替え">
+            <button role="tab" id="tab-works" aria-controls="panel-works" aria-selected="true" class="is-active">作品</button>
+            <button role="tab" id="tab-story" aria-controls="panel-story" aria-selected="false">物語</button>
+            <button role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false">マップ</button>
+        </nav>
+
+        <!-- 作品一覧 -->
+        <section id="panel-works" role="tabpanel" aria-labelledby="tab-works" class="aa-panel">
+            <div class="aa-filters">
+                <label class="aa-search"><span class="sr-only">作品名・作者名で探す</span>
+                    <input type="search" id="q" placeholder="作品名・作者名で探す" autocomplete="off">
+                </label>
+                <div class="aa-chips" id="eraChips" role="group" aria-label="時代で絞り込む"></div>
+                <div class="aa-chips" id="areaChips" role="group" aria-label="エリアで絞り込む"></div>
+            </div>
+            <p class="aa-count" id="resultCount" aria-live="polite"></p>
+            <div class="aa-grid" id="worksGrid"></div>
+        </section>
+
+        <!-- 物語 -->
+        <section id="panel-story" role="tabpanel" aria-labelledby="tab-story" class="aa-panel" hidden>
+            <p class="aa-note">捌王子の歴史を、時代の順にたどります。エリアを選ぶと物語が開きます。</p>
+            <div id="storyList"></div>
+        </section>
+
+        <!-- マップ -->
+        <section id="panel-map" role="tabpanel" aria-labelledby="tab-map" class="aa-panel" hidden>
+            <div class="aa-allmap">
+                <button type="button" class="aa-zoombtn" id="allMapBtn" aria-label="全体マップを拡大する">
+                    <img src="../images/areamap.png" alt="八王子市全体のエリアマップ">
+                </button>
+                <p class="aa-caption">参照：彫刻のまちづくり まちは大きな美術館-八王子彫刻フォトマップ-</p>
+            </div>
+            <div id="mapList"></div>
+        </section>
+
+        <div class="button-group aa-back">
+            <a href="../index.html" class="btn-outline">
+                <span class="btn-main-text">ホームページに戻る<span class="arrow-icon">↗</span></span>
+            </a>
+        </div>
+
+        <footer>
+            <p>八王子市彫刻巡りスタンプラリーSNS</p>
+            <div class="sns-icon">
+                <p><a href="https://www.instagram.com/hatchiojisculpturestamprally/?hl=ja" target="_blank"
+                        rel="noopener noreferrer"><img src="../images/footer_insta_icon.png" alt="Instagram"></a>
+                </p>
+                <p><a href="https://x.com/hatchiojiscults" target="_blank" rel="noopener noreferrer"><img
+                            src="../images/footer_x_icon.png" alt="X"></a></p>
+            </div>
+            <div class="footericon">
+                <a href="https://www.zokei.ac.jp/" target="_blank" rel="noopener noreferrer"><img
+                        src="../images/footericon-tzu.png" width="219px" height="auto" alt="東京造形大学"></a>
+                <a href="https://gakuen-hachioji.jp/project/kikakuhojo/" target="_blank" rel="noopener noreferrer"><img
+                        src="../images/footericon-conso.png" width="219px" height="auto" alt="大学コンソーシアム八王子"></a>
+            </div>
+            <p class="copyright">&copy; 2026 八王子市彫刻巡りスタンプラリー</p>
+        </footer>
+    </main>
+
+    <div class="bg-decorations">
+        <img src="../images/header_gradation.png" alt="" class="decor-img header-grad">
+    </div>
+
+    <!-- 作品の詳細 -->
+    <div class="aa-overlay" id="overlay" hidden></div>
+    <div class="aa-dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+        <button type="button" class="aa-close" id="dClose" aria-label="閉じる">✕</button>
+        <div class="aa-d-head">
+            <span class="aa-d-no" id="dNo"></span>
+            <h3 id="dTitle"></h3>
+        </div>
+        <div class="aa-d-img"><img id="dImg" src="" alt=""></div>
+        <dl class="aa-d-info">
+            <div><dt>エリア</dt><dd id="dArea"></dd></div>
+            <div><dt>作者</dt><dd id="dAuthor"></dd></div>
+        </dl>
+        <div class="aa-d-story">
+            <p class="aa-d-file" id="dFile"></p>
+            <p id="dStory"></p>
+            <p class="aa-fiction">※この物語はフィクションです。</p>
+        </div>
+        <div class="aa-d-audio" id="dAudioWrap" hidden>
+            <audio id="dAudio" controls preload="none"></audio>
+            <span class="aa-audio-credit">©音読さん</span>
+        </div>
+        <div class="aa-d-nav">
+            <button type="button" id="dPrev">‹ 前の作品</button>
+            <button type="button" id="dNext">次の作品 ›</button>
+        </div>
+        <a class="aa-d-link" id="dLink" href="#" target="_blank" rel="noopener noreferrer">作品について（八王子市のページ）<span>↗</span></a>
+    </div>
+
+    <!-- 全体マップの拡大 -->
+    <div id="mapModal" class="aa-mapmodal" hidden>
+        <button type="button" class="aa-close" id="mapModalClose" aria-label="閉じる">✕</button>
+        <img id="mapModalImg" src="" alt="">
+        <p class="aa-maphint" id="mapHint">タップで拡大／縮小</p>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/archive-data.js"></script>
+    <script src="../js/archive-all.js"></script>
+</body>
+
+</html>
