@@ -181,6 +181,41 @@
         }
     });
 
+    // ---- 物語：なめらかな開閉アニメーション ----
+    function setupAccordion(d, sm, panel) {
+        var anim = null;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function finish() { anim = null; panel.style.height = ''; panel.style.overflow = ''; }
+        function open() {
+            var wasOpen = d.open;
+            var from = wasOpen ? panel.offsetHeight : 0; // 閉じかけからでも、その高さから開き直す
+            if (anim) anim.cancel();
+            d.classList.remove('is-closing');
+            d.open = true;
+            if (reduce || !panel.animate) return;
+            panel.style.overflow = 'hidden';
+            var to = panel.scrollHeight;
+            anim = panel.animate({ height: [from + 'px', to + 'px'], opacity: [wasOpen ? 1 : 0, 1] },
+                { duration: Math.min(700, 340 + to * 0.05), easing: 'cubic-bezier(.22,.8,.3,1)' });
+            anim.onfinish = finish; anim.oncancel = function () { anim = null; };
+        }
+        function close() {
+            if (reduce || !panel.animate) { d.open = false; return; }
+            if (anim) anim.cancel();
+            var from = panel.offsetHeight;
+            panel.style.overflow = 'hidden';
+            d.classList.add('is-closing');
+            anim = panel.animate({ height: [from + 'px', '0px'], opacity: [1, 0] },
+                { duration: Math.min(520, 260 + from * 0.04), easing: 'cubic-bezier(.4,0,.2,1)' });
+            anim.onfinish = function () { d.open = false; d.classList.remove('is-closing'); finish(); };
+            anim.oncancel = function () { anim = null; };
+        }
+        sm.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (d.open && !d.classList.contains('is-closing')) close(); else open();
+        });
+    }
+
     // ---- 物語 ----
     (function () {
         var root = $('storyList');
@@ -193,7 +228,9 @@
                 var sm = el('summary');
                 sm.appendChild(el('span', null, a.name));
                 sm.appendChild(el('span', 'aa-cnt', a.count + '作品'));
+                sm.appendChild(el('span', 'aa-ico'));
                 d.appendChild(sm);
+                var panel = el('div', 'aa-panel');
                 a.items.forEach(function (it) {
                     var s = splitStory(it.story);
                     var box = el('div', 'aa-story-item');
@@ -208,8 +245,10 @@
                     box.appendChild(h);
                     if (s.label) box.appendChild(el('p', 'aa-file', s.label));
                     box.appendChild(el('p', 'aa-body', s.body));
-                    d.appendChild(box);
+                    panel.appendChild(box);
                 });
+                d.appendChild(panel);
+                setupAccordion(d, sm, panel);
                 root.appendChild(d);
             });
         });
