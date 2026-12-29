@@ -7,6 +7,8 @@
     var base = inHtmlDir ? '' : 'html/';          // html/ 配下のページへの相対パス
     var home = inHtmlDir ? '../index.html' : 'index.html';
     var ARCHIVE_ALL = base + 'archive_all.html';
+    var SELECT_AREA = base + 'selectarea.html';
+    var CAN_PLAY = window.MOBILITES_OPEN === true;   // モビリテスで遊べる間は true（config.js）
 
     // エリア名 → アーカイブページ
     var AREA_PAGE = {
@@ -43,7 +45,10 @@
         '.herotext p em.ht-year{display:block;font-style:normal;text-align:right;white-space:nowrap}.herotext p em.ht-year{font-size:34px;margin:8px 0 2px}.herotext p:nth-child(2){color:#fff;-webkit-text-stroke:1px #000;filter:drop-shadow(2px 3px 3px rgba(0,0,0,.4))}.herotext p.ht-end.ht-end{font-size:26px;letter-spacing:.14em;margin-top:8px;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:none;filter:none}' +
         '@media (min-width:707px){.nav-menu{top:max(25%,260px)}}' +
         '@media screen and (max-width:706px){.nav-menu{overflow-y:auto;-webkit-overflow-scrolling:touch}.nav-menu ul{margin:auto 0;gap:12px !important;padding:70px 0 24px !important}.nav-menu ul li a{padding:13px 20px !important}}' +
-        '.ended-note{position:relative;z-index:5;margin:10px auto 0;font-size:14px;font-weight:700;color:#fff;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.7)}.ended-note a{color:#fff;text-decoration:underline}';
+        '.en-play{display:block;width:fit-content;margin:12px auto 0;padding:11px 24px;border:2px solid #0D8B80;border-radius:50px;background:#fff;color:#0b7a70;font-weight:700;font-size:15px;text-decoration:none}' +
+        '.area-archive-link{display:block;width:fit-content;margin:14px auto 0;padding:6px 10px;font-size:15px;font-weight:700;color:#0b7a70;text-decoration:underline;text-underline-offset:4px}' +
+        '.area-popup-content{max-height:100vh;max-height:100dvh;overflow-y:auto}' +
+        '.ended-note{position:relative;z-index:5;margin:-20px auto 22px;padding:0 16px;font-size:14px;line-height:1.8;font-weight:700;color:#1a1a1a;text-align:center}.ended-note a{color:#0b7a70;text-decoration:underline;text-underline-offset:3px}';
     document.head.appendChild(css);
 
 
@@ -60,8 +65,9 @@
             '<button type="button" class="en-x" aria-label="閉じる">✕</button>' +
             '<span class="eb-tag" style="display:inline-block;background:#0D8B80;color:#fff;font-weight:700;font-size:13px;letter-spacing:.12em;padding:3px 14px;border-radius:99px">会期終了</span>' +
             '<p class="eb-title" id="enTitle" style="margin:12px 0 8px;font-size:20px;font-weight:700;color:#1a1a1a;line-height:1.5">八王子市彫刻巡り<br>スタンプラリーは<br>12月28日をもって終了しました</p>' +
-            '<p class="eb-text" style="font-size:14px;line-height:1.8;color:#333">たくさんのご参加、ありがとうございました。<br>すべてのエリアと作品の物語を、<br>どなたでもご覧いただけます。</p>' +
+            '<p class="eb-text" style="font-size:14px;line-height:1.8;color:#333">たくさんのご参加、ありがとうございました。<br>すべてのエリアと作品の物語を、<br>どなたでもご覧いただけます。' + (CAN_PLAY ? '<br>モビリテスでの彫刻巡りも、<br>引き続きお楽しみいただけます。' : '') + '</p>' +
             '<a class="eb-btn" href="' + ARCHIVE_ALL + '" style="display:inline-block;margin-top:14px;padding:13px 26px;background:#000;color:#fff;border-radius:50px;font-weight:700;font-size:16px;text-decoration:none">アーカイブを見る</a>' +
+            (CAN_PLAY ? '<a class="en-play" href="' + SELECT_AREA + '">エリアを選んで遊ぶ</a>' : '') +
             '<button type="button" class="en-later">閉じてトップページを見る</button>' +
             '</div>';
         document.body.appendChild(overlay);
@@ -106,7 +112,7 @@
         if (navUl) {
             var li = document.createElement('li');
             var a = document.createElement('a');
-            a.href = '#'; a.textContent = 'お知らせ';
+            a.href = '#'; a.textContent = 'NEWS';
             a.addEventListener('click', function (e) {
                 e.preventDefault();
                 open(false);
@@ -151,6 +157,14 @@
                 a.removeAttribute('target');
             });
 
+            // MAP のボタンは、モビリテスで遊べる間はエリア選択へ
+            if (CAN_PLAY) {
+                document.querySelectorAll('.map-btn').forEach(function (a) {
+                    a.textContent = 'エリアを選んで遊ぶ';
+                    a.setAttribute('href', SELECT_AREA);
+                });
+            }
+
             // ARCHIVE セクションの文言
             var note = document.querySelector('.archive-note');
             if (note) note.textContent = '※会期は終了しました。すべてのエリアをご覧いただけます。';
@@ -163,11 +177,27 @@
         var popupTitle = document.getElementById('popupTitle');
         if (popupLink && popupTitle) {
             var top = document.querySelector('.section-title-text');
-            if (top) top.textContent = '見たいエリアを選ぼう！（会期終了）';
+            if (top && !CAN_PLAY) top.textContent = '見たいエリアを選ぼう！（会期終了）';
+
+            // モビリテスで遊べる間は、アーカイブへのリンクをボタンの下に足す
+            var archiveLink = null;
+            if (CAN_PLAY) {
+                archiveLink = document.createElement('a');
+                archiveLink.className = 'area-archive-link';
+                archiveLink.textContent = 'このエリアのアーカイブを見る';
+                popupLink.insertAdjacentElement('afterend', archiveLink);
+            }
 
             var update = function () {
                 var page = AREA_PAGE[popupTitle.textContent.trim()];
                 if (!page) return;
+                if (CAN_PLAY) {
+                    // リンク先（モビリテス）と「まずは○○駅へ！」は selectarea.js のまま使う
+                    archiveLink.setAttribute('href', page);
+                    var pt = popupLink.querySelector('.btn-top-text');
+                    if (pt) pt.textContent = 'モビリテスで遊ぶ';
+                    return;
+                }
                 popupLink.setAttribute('href', page);
                 popupLink.removeAttribute('target');
                 var t = popupLink.querySelector('.btn-top-text');
@@ -184,7 +214,7 @@
             if (wrap) {
                 var n = document.createElement('p');
                 n.className = 'ended-note';
-                n.innerHTML = '会期は終了しました。<a href="' + ARCHIVE_ALL + '">すべてのアーカイブを見る</a>';
+                n.innerHTML = (CAN_PLAY ? '会期は終了しましたが、モビリテスで遊べます。<br>' : '会期は終了しました。') + '<a href="' + ARCHIVE_ALL + '">すべてのアーカイブを見る</a>';
                 wrap.insertAdjacentElement('afterend', n);
             }
         }
